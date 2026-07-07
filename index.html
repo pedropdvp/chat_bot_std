@@ -1,431 +1,98 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
-  <script>(function(){try{var s=localStorage.getItem("pharus-theme");var d=s?s==="dark":(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pharus-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pharus AI Agency | Lisboa, Portugal</title>
-  <meta name="description" content="Pharus AI Agency — Soluções de Inteligência Artificial para empresas. Agentes de IA, automação de processos, assistentes virtuais e transformação digital. Lisboa, Portugal." />
-  <link rel="canonical" href="https://pharusai.pt/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Pharus AI Agency" />
-  <meta property="og:url" content="https://pharusai.pt/" />
-  <meta property="og:title" content="Pharus AI Agency | Lisboa, Portugal" />
-  <meta property="og:description" content="Soluções de IA para empresas. Agentes de IA, automação, assistentes virtuais e transformação digital. Lisboa, Portugal." />
-  <meta property="og:image" content="https://pharusai.pt/assets/logo.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pharus AI Agency | Lisboa, Portugal" />
-  <meta name="twitter:description" content="Soluções de IA para empresas. Agentes de IA, automação, assistentes virtuais e transformação digital. Lisboa, Portugal." />
-  <meta name="twitter:image" content="https://pharusai.pt/assets/logo.png" />
+  <title>Assistente Pharus AI</title>
+  <meta name="description" content="Assistente virtual da Pharus AI Agency — Inteligência Artificial para empresas." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css" />
   <style>
-    /* Ícones das áreas — mesmo tamanho da página About (110px) */
-    .area-card .area-icon-img { margin: 0 auto 28px; }
-
-    /* Homepage: top-bar mais alto com logo à esquerda alinhado com menu "Início" */
-    .top-bar--home { height: 96px; padding: 0; }
-    .top-bar--home .top-bar-inner {
-      height: 100%;
-      align-items: center;
-      justify-content: space-between;
+    .cb-hero {
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 40px 20px; gap: 22px;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(201,169,110,0.14), transparent 60%), var(--dark);
     }
-    .top-bar-logo {
-      display: flex;
-      line-height: 0;
-      flex-shrink: 0;
+    .cb-hero img { width: min(320px, 70vw); height: auto; }
+    .cb-hero h1 { font-family: var(--serif); color: var(--white); font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0; font-weight: 600; }
+    .cb-hero h1 em { color: var(--gold); font-style: italic; }
+    .cb-hero p { color: rgba(255,255,255,0.65); max-width: 520px; margin: 0; font-size: 1rem; line-height: 1.6; }
+    .cb-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: var(--dark); border: none; border-radius: 30px;
+      padding: 14px 28px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem;
+      letter-spacing: 0.03em; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(201,169,110,0.35);
     }
-    .top-bar-logo-img { height: 78px; width: auto; }
-
-    /* Desktop: esconde logo da navbar (está na top-bar) */
-    @media (min-width: 769px) {
-      .home-page .navbar .logo { display: none; }
+    .cb-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,169,110,0.5); }
+    .cb-langs { position: fixed; top: 16px; right: 20px; display: flex; gap: 6px; z-index: 20; }
+    .cb-langs button {
+      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 20px; padding: 5px 11px; font-size: 0.75rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif;
     }
+    .cb-langs button.on { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+    .cb-foot { color: rgba(255,255,255,0.35); font-size: 0.75rem; margin-top: 8px; }
+    .cb-foot a { color: rgba(255,255,255,0.55); }
   </style>
-  <!-- Google tag (gtag.js) — substituir G-XXXXXXXXXX pelo Measurement ID do GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
 </head>
-<body class="home-page">
-
-  <%- topBar %>
-
-  <%- navbar %>
-
-  <!-- HERO -->
-  <section class="hero hero-fullwidth hero-video">
-
-    <!-- Vídeo de fundo: autoplay, loop, muted, playsinline para mobile -->
-    <video class="hero-video-bg" autoplay loop muted playsinline preload="metadata" aria-hidden="true">
-      <source src="assets/De AI a Humano.mp4" type="video/mp4">
-    </video>
-
-    <!-- Overlay escuro 50% para legibilidade do texto -->
-    <div class="hero-overlay" aria-hidden="true"></div>
-
-    <div class="hero-full">
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-line"></span>
-        <span data-i18n="hero.eyebrow">Agência de IA - Portugal</span>
-      </div>
-
-      <h1 data-i18n-html="hero.title">Da estratégia à implementação. <em>IA que cria valor real.</em></h1>
-
-      <p class="hero-sub" data-i18n="hero.sub">Ajudamos empresas a integrar Inteligência Artificial de forma segura, prática e rentável, transformando desafios em oportunidades de crescimento.</p>
-
-      <div class="hero-meta">
-        <div class="hero-meta-item">
-          <img src="assets/Icone_morada_1.webp" alt="Morada" class="footer-icon-img" />
-          <span data-i18n="hero.meta.location">Lisboa, Portugal</span>
-        </div>
-        <div class="hero-meta-item">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span data-i18n="hero.meta.langs">PT · EN · FR</span>
-        </div>
-      </div>
-
-      <div class="hero-actions">
-        <a href="https://calendar.google.com/calendar/u/0/r/day/2026/6/5?pli=1" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="hero.btn.session">Agendar Sessão Estratégica</a>
-        <a href="https://wa.me/351912484143?text=Ol%C3%A1.%20Visitei%20o%20website%20da%20Pharus%20AI%20Agency%20e%20gostaria%20de%20saber%20como%20a%20Intelig%C3%AAncia%20Artificial%20pode%20ajudar%20a%20minha%20empresa." target="_blank" rel="noopener" class="btn btn-outline-light btn-wa-hero" data-i18n="hero.btn.wa">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-          Falar por WhatsApp
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS BAR -->
-  <div class="stats-bar">
-    <div class="stats-inner">
-      <div class="stat-item fade-up">
-        <div class="stat-number" data-target="10" data-suffix="+">10+</div>
-        <div class="stat-label" data-i18n="stats.years">Anos de Experiência</div>
-      </div>
-      <div class="stat-item fade-up delay-1">
-        <div class="stat-number" data-target="500" data-suffix="+">500+</div>
-        <div class="stat-label" data-i18n="stats.clients">Clientes Assistidos</div>
-      </div>
-      <div class="stat-item fade-up delay-2">
-        <div class="stat-number" data-target="4" data-suffix="">4</div>
-        <div class="stat-label" data-i18n="stats.areas">Áreas de Especialidade</div>
-      </div>
-      <div class="stat-item fade-up delay-3">
-        <div class="stat-number" data-target="3" data-suffix="">3</div>
-        <div class="stat-label" data-i18n="stats.langs">Idiomas de Atendimento</div>
-      </div>
-    </div>
+<body>
+  <div class="cb-langs" id="cb-langs">
+    <button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="fr">FR</button>
   </div>
 
-  <!-- ABOUT -->
-  <section class="section about-section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-visual fade-up">
-          <div class="about-photo-frame">
-            <img src="assets/foto-pedro.webp" alt="Pharus AI Agency" loading="lazy" />
-          </div>
-          <div class="about-badge">
-            <strong>+25</strong>
-            <span data-i18n-html="about.badge">anos de<br>experiência</span>
-          </div>
-        </div>
+  <main class="cb-hero">
+    <img src="assets/logo.webp" alt="Pharus AI Agency" />
+    <h1 data-i18n-html="cb.title">O seu assistente de <em>Inteligência Artificial</em></h1>
+    <p data-i18n="cb.sub">Tire dúvidas sobre os nossos serviços, peça uma proposta ou analise um documento — em segundos, a qualquer hora.</p>
+    <button class="cb-cta" id="cb-start">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+      <span data-i18n="cb.cta">Falar com o assistente</span>
+    </button>
+    <div class="cb-foot">Pharus AI Agency · <a href="admin.html">Painel</a></div>
+  </main>
 
-        <div class="about-content fade-up delay-2">
-          <span class="section-eyebrow" data-i18n="about.eyebrow">Sobre o Escritório</span>
-          <h2 class="section-title" data-i18n="about.title">Veio ao sítio certo. Profissionalismo, Confiança e Excelência</h2>
-          <div class="section-divider"></div>
-
-          <p data-i18n="about.p1">A Pharus AI Agency é especializada na criação de soluções de Inteligência Artificial que transformam a forma como as empresas operam, comunicam e crescem.</p>
-          <p data-i18n-html="about.p2">Aliamos experiência em tecnologia, negócios e automação para desenvolver <strong>agentes de IA, assistentes inteligentes, sistemas de geração de conteúdos, automações de processos</strong> e soluções personalizadas capazes de aumentar a produtividade e reduzir custos operacionais.</p>
-          <p data-i18n="about.p3">Trabalhamos com empresas de diferentes setores, ajudando-as a identificar oportunidades de otimização e a implementar soluções inovadoras com impacto real nos resultados. Cada projeto é concebido de forma estratégica, garantindo uma integração eficiente com os processos existentes e uma rápida geração de valor.</p>
-          <p data-i18n="about.p4">O nosso compromisso centra-se na excelência, inovação e confiança. Criamos soluções de Inteligência Artificial seguras, escaláveis e orientadas para resultados, permitindo que as organizações se concentrem no que realmente importa: crescer, inovar e liderar o seu mercado.</p>
-
-          <div class="about-features">
-            <div class="about-feature">
-              <p data-i18n="about.f1">Atendimento personalizado em Português, Inglês e Francês</p>
-            </div>
-            <div class="about-feature">
-              <p data-i18n="about.f2">Da ideia à execução. IA com acompanhamento especializado.</p>
-            </div>
-            <div class="about-feature">
-              <p data-i18n="about.f3">Trabalhamos lado a lado consigo para identificar oportunidades, implementar soluções inteligentes e maximizar resultados.</p>
-            </div>
-          </div>
-
-          <a href="sobre.html" class="btn btn-dark" data-i18n="about.btn">Conhecer a Pharus AI Agency</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AREAS -->
-  <section class="section areas-section">
-    <div class="container">
-      <div class="text-center fade-up">
-        <span class="section-eyebrow" data-i18n="areas.eyebrow">O que fazemos</span>
-        <h2 class="section-title" data-i18n="areas.title">Áreas de Especialização</h2>
-        <div class="section-divider center"></div>
-        <p class="section-lead" data-i18n-html="areas.intro">Ajudamos empresas a tirar partido da Inteligência Artificial através de:<br><br>• Agentes de IA e Assistentes Virtuais<br>• Automação de Processos Empresariais<br>• Chatbots Inteligentes<br>• IA para Marketing e Vendas<br>• Geração Automática de Conteúdos<br>• Análise de Dados e Business Intelligence<br>• Integração de Sistemas e APIs<br>• Formação e Consultoria em IA<br>• Desenvolvimento de Soluções Personalizadas<br>• Transformação Digital e Inovação Empresarial</p>
-      </div>
-
-      <div class="areas-grid">
-        <div class="area-card fade-up delay-1">
-          <div class="area-icon-img">
-            <img src="assets/Icone_direito_imobiliario_1.webp" alt="Direito Imobiliário" loading="lazy" />
-          </div>
-          <h4 data-i18n="area.imob.title">Agentes de Inteligência Artificial</h4>
-          <p data-i18n="area.imob.desc">Desenvolvimento de agentes autónomos capazes de executar tarefas, interagir com clientes, apoiar equipas e automatizar processos empresariais com elevada eficiência.</p>
-        </div>
-
-        <div class="area-card fade-up delay-2">
-          <div class="area-icon-img">
-            <img src="assets/Icone_sociedades_comerciais_1.webp" alt="Sociedades Comerciais" loading="lazy" />
-          </div>
-          <h4 data-i18n="area.soc.title">Automação de Processos</h4>
-          <p data-i18n="area.soc.desc">Identificação, otimização e automatização de tarefas repetitivas através de Inteligência Artificial e integração de sistemas, reduzindo custos operacionais e aumentando a produtividade.</p>
-        </div>
-
-        <div class="area-card fade-up delay-3">
-          <div class="area-icon-img">
-            <img src="assets/Icone_direito_migratorio_1.webp" alt="Direito Migratório" loading="lazy" />
-          </div>
-          <h4 data-i18n="area.mig.title">Assistentes Virtuais e Chatbots</h4>
-          <p data-i18n="area.mig.desc">Criação de assistentes inteligentes para websites, atendimento ao cliente, suporte técnico e equipas internas, disponíveis 24 horas por dia.</p>
-        </div>
-
-        <div class="area-card fade-up delay-4">
-          <div class="area-icon-img">
-            <img src="assets/Icone_nacionalidade_portuguesa_1.webp" alt="Estratégia e Consultoria em IA" loading="lazy" />
-          </div>
-          <h4 data-i18n="area.nac.title">Estratégia e Consultoria em IA</h4>
-          <p data-i18n="area.nac.desc">Definição de estratégias de adoção de Inteligência Artificial alinhadas com os objetivos do negócio. Avaliação de oportunidades, desenho de soluções e acompanhamento da implementação.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section class="section why-section">
-    <div class="container">
-      <div class="why-grid">
-        <div class="why-content">
-          <span class="section-eyebrow" data-i18n="why.eyebrow">Porque Nos Escolher</span>
-          <h2 class="section-title" style="color:var(--white)" data-i18n="why.title">Porque Escolher a Pharus AI Agency?</h2>
-          <div class="section-divider"></div>
-
-          <div class="why-cards">
-            <div class="why-card fade-up">
-              <div class="why-icon why-icon-img">
-                <img src="assets/why_experiencia.webp" alt="Experiência e Rigor Jurídico" loading="lazy" />
-              </div>
-              <div>
-                <h4 data-i18n="why.c1.title">Experiência e Conhecimento Especializado</h4>
-                <p data-i18n="why.c1.desc">Combinamos experiência empresarial, tecnológica e estratégica para desenvolver soluções de Inteligência Artificial que geram resultados concretos. Aplicamos as melhores práticas do mercado e as tecnologias mais avançadas para responder aos desafios específicos de cada organização.</p>
-              </div>
-            </div>
-
-            <div class="why-card fade-up delay-1">
-              <div class="why-icon why-icon-img">
-                <img src="assets/why_atendimento.webp" alt="Soluções Personalizadas" loading="lazy" />
-              </div>
-              <div>
-                <h4 data-i18n="why.c2.title">Soluções Personalizadas</h4>
-                <p data-i18n="why.c2.desc">Cada empresa tem objetivos, processos e desafios próprios. Desenvolvemos soluções de IA adaptadas à realidade de cada cliente, garantindo uma implementação alinhada com as necessidades do negócio e um retorno mensurável do investimento.</p>
-              </div>
-            </div>
-
-            <div class="why-card fade-up delay-2">
-              <div class="why-icon why-icon-img">
-                <img src="assets/why_transparencia.webp" alt="Acompanhamento Próximo" loading="lazy" />
-              </div>
-              <div>
-                <h4 data-i18n="why.c3.title">Acompanhamento Próximo</h4>
-                <p data-i18n="why.c3.desc">Acompanhamos cada projeto desde a análise inicial até à implementação e evolução contínua das soluções. Trabalhamos em estreita colaboração com os nossos clientes para assegurar uma adoção eficaz e uma geração de valor sustentada.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="why-panel fade-up delay-2">
-          <img src="assets/logo.webp" alt="Pharus AI Agency" class="why-panel-logo" loading="lazy" />
-
-          <a href="https://wa.me/351912484143" target="_blank" rel="noopener noreferrer" class="phone-link">(+351) 912 484 143</a>
-          <p style="color:rgba(255,255,255,0.35); font-size:0.8rem;" data-i18n="why.phone.label">Contacto directo com a nossa equipa</p>
-
-          <div class="or-divider">ou</div>
-
-          <h3 data-i18n="why.panel.title">Fale com um Especialista em Inteligência Artificial</h3>
-          <a href="https://wa.me/351912484143" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width:100%; justify-content:center;" data-i18n="why.panel.btn">
-            <span data-i18n="why.panel.btn">Agendar via WhatsApp</span>
-          </a>
-          <p class="tagline" data-i18n="why.tagline">Transformamos a sua empresa com Inteligência Artificial</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section testimonials-section">
-    <div class="container">
-      <div class="text-center fade-up">
-        <span class="section-eyebrow" data-i18n="test.eyebrow">Testemunhos</span>
-        <h2 class="section-title" data-i18n="test.title">O que dizem os nossos clientes</h2>
-        <div class="section-divider center"></div>
-      </div>
-
-      <div class="testimonials-grid">
-        <div class="testimonial-card fade-up delay-1">
-          <div class="testimonial-quote-mark">"</div>
-          <div class="testimonial-stars">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text" data-i18n="test.t1.text">A implementação dos agentes de Inteligência Artificial desenvolvidos pela Pharus AI Agency permitiu-nos reduzir tarefas repetitivas, acelerar processos internos e melhorar a experiência dos nossos clientes. O acompanhamento foi exemplar durante todo o projeto.</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">TS</div>
-            <div class="testimonial-author-info">
-              <strong>Teresa Santos</strong>
-              <span data-i18n="test.t1.role">Diretora Executiva</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card fade-up delay-2">
-          <div class="testimonial-quote-mark">"</div>
-          <div class="testimonial-stars">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text" data-i18n="test.t2.text">O que mais valorizámos foi a capacidade de compreender rapidamente o nosso negócio e transformar desafios operacionais em soluções práticas. A Pharus AI Agency entrega tecnologia com impacto real nos resultados.</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">PM</div>
-            <div class="testimonial-author-info">
-              <strong>Paulo Marques</strong>
-              <span data-i18n="test.t2.role">Sócio-Gerente</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card fade-up delay-1">
-          <div class="testimonial-quote-mark">"</div>
-          <div class="testimonial-stars">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text" data-i18n="test.t3.text">A colaboração com a Pharus AI Agency trouxe um impacto imediato à nossa organização. Conseguimos automatizar tarefas críticas, melhorar a eficiência operacional e libertar recursos para atividades de maior valor acrescentado. Recomendo vivamente os seus serviços a qualquer empresa que pretenda tirar partido da Inteligência Artificial de forma estratégica e segura.</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">HV</div>
-            <div class="testimonial-author-info">
-              <strong>Hugo Valente</strong>
-              <span data-i18n="test.t3.role">CEO</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card fade-up delay-2">
-          <div class="testimonial-quote-mark">"</div>
-          <div class="testimonial-stars">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text" data-i18n="test.t4.text">A Pharus AI Agency distingue-se pela competência técnica, visão estratégica e capacidade de execução. Cada recomendação apresentada teve um objetivo claro e um impacto mensurável nos nossos resultados. Encontrámos um parceiro tecnológico de confiança para a nossa transformação digital.</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">PT</div>
-            <div class="testimonial-author-info">
-              <strong>Pedro Telmo</strong>
-              <span data-i18n="test.t4.role">Diretor-Geral</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card fade-up delay-1">
-          <div class="testimonial-quote-mark">"</div>
-          <div class="testimonial-stars">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text" data-i18n="test.t5.text">A Pharus AI Agency transformou a forma como a nossa empresa trabalha. As soluções implementadas aumentaram significativamente a produtividade da equipa e permitiram automatizar processos que consumiam muitas horas de trabalho. Uma equipa competente, inovadora e focada em resultados.</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">TS</div>
-            <div class="testimonial-author-info">
-              <strong>Teresa Santos</strong>
-              <span data-i18n="test.t5.role">Diretora de Operações</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card fade-up delay-2">
-          <div class="testimonial-quote-mark">"</div>
-          <div class="testimonial-stars">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-text" data-i18n="test.t6.text">Agradeço à equipa da Pharus AI Agency pela proximidade, profissionalismo e capacidade de encontrar soluções eficazes para os nossos desafios. Desde o primeiro contacto até à implementação final, recebemos acompanhamento permanente e um elevado nível de conhecimento técnico. Foi um prazer trabalhar com uma equipa tão dedicada e orientada para resultados.</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">PM</div>
-            <div class="testimonial-author-info">
-              <strong>Paulo Marques</strong>
-              <span data-i18n="test.t6.role">Administrador</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA BANNER -->
-  <div class="cta-banner">
-    <div class="container">
-      <div class="cta-banner-inner">
-        <p class="cta-banner-eyebrow" data-i18n="cta.eyebrow">Pronto para transformar o seu negócio com Inteligência Artificial?</p>
-        <h2 data-i18n="cta.title">Procura soluções de IA que gerem resultados reais?</h2>
-        <p data-i18n="cta.desc">Entre em contacto connosco hoje e descubra como podemos ajudar a automatizar processos, aumentar a produtividade e acelerar o crescimento da sua organização através de soluções de Inteligência Artificial seguras, eficazes e adaptadas às suas necessidades.</p>
-        <div class="cta-banner-actions">
-          <a href="https://wa.me/351912484143" target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-i18n="nav.cta">Agendar Consulta</a>
-          <a href="contactos.html" class="btn btn-outline-light" data-i18n="cta.btn.msg">Enviar Mensagem</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <%- footer %>
-
-  <script src="js/translations.js"></script>  <script src="js/chat-widget.js"></script>
-  <script src="js/main.js"></script>
+  <script>
+    window.TRANSLATIONS = {
+      'cb.title': { pt: 'O seu assistente de <em>Inteligência Artificial</em>', en: 'Your <em>Artificial Intelligence</em> assistant', fr: 'Votre assistant d’<em>Intelligence Artificielle</em>' },
+      'cb.sub': { pt: 'Tire dúvidas sobre os nossos serviços, peça uma proposta ou analise um documento — em segundos, a qualquer hora.', en: 'Ask about our services, request a proposal or analyse a document — in seconds, anytime.', fr: 'Posez vos questions, demandez une proposition ou analysez un document — en quelques secondes.' },
+      'cb.cta': { pt: 'Falar com o assistente', en: 'Talk to the assistant', fr: 'Parler à l’assistant' }
+    };
+    (function () {
+      var lang = localStorage.getItem('lang') || 'pt';
+      function apply(l) {
+        localStorage.setItem('lang', l);
+        document.documentElement.lang = l === 'pt' ? 'pt-PT' : l;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var t = window.TRANSLATIONS[el.getAttribute('data-i18n')]; if (t && t[l]) el.textContent = t[l];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          var t = window.TRANSLATIONS[el.getAttribute('data-i18n-html')]; if (t && t[l]) el.innerHTML = t[l];
+        });
+        document.querySelectorAll('#cb-langs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === l); });
+      }
+      window.applyLang = apply;
+      document.querySelectorAll('#cb-langs button').forEach(function (b) {
+        b.addEventListener('click', function () { apply(b.getAttribute('data-l')); });
+      });
+      apply(lang);
+    })();
+  </script>
+  <script src="js/chat-widget.js"></script>
+  <script>
+    document.getElementById('cb-start').addEventListener('click', function () {
+      var b = document.getElementById('pcw-bubble'); if (b) b.click();
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
